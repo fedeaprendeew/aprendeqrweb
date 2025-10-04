@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Pro - Generador de Códigos QR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+            line-height: 1.6;
+                border-radius: 10px;
+  max-width: 1200px;
+  margin: 90px auto;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        header p {
+            font-weight: 300;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .app-body {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 600px;
+        }
+
+        .input-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 30px;
+            border-right: 1px solid var(--border);
+            background: var(--light);
+        }
+
+        .preview-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .color-size-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .color-size-group > div {
+            flex: 1;
+        }
+
+        .color-input {
+            height: 45px;
+            padding: 5px;
+        }
+
+        .preview-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .preview-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .preview-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        #qrcode {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .facebook {
+            background: #3b5998;
+        }
+
+        .instagram {
+            background: #e1306c;
+        }
+
+        .twitter {
+            background: #1da1f2;
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .linkedin {
+            background: #0077B5;
+        }
+
+        .website {
+            background: var(--primary);
+        }
+
+        .email {
+            background: #ea4335;
+        }
+
+        .phone {
+            background: var(--secondary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #f3f4f6;
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0da271;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #d97706;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transform: translateX(150%);
+            transition: transform 0.4s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .data-preview {
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .data-preview h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .data-preview p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            flex-shrink: 0;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .contact-item i {
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .qr-info {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        .qr-info h4 {
+            color: #0369a1;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Mejoras para dispositivos móviles */
+        @media (max-width: 768px) {
+            .app-body {
+                flex-direction: column;
+            }
+            
+            .input-section {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 20px;
+            }
+            
+            .preview-section {
+                padding: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+            
+            .tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .color-size-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .social-links {
+                gap: 10px;
+            }
+            
+            .social-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+            
+            .preview-card {
+                padding: 20px;
+            }
+            
+            .data-preview {
+                padding: 15px;
+            }
+            
+            .notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                transform: translateY(-150%);
+            }
+            
+            .notification.show {
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            .input-section, .preview-section {
+                padding: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.1rem;
+            }
+            
+            .preview-title {
+                font-size: 1.2rem;
+            }
+            
+            .preview-description {
+                font-size: 0.85rem;
+            }
+            
+            .btn {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+        }
+  /* Botón simple, moderno y redondeado */
+  .btn-back {
+    padding: 10px 20px;
+    background-color: #0ea5a4; /* color de ejemplo */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .btn-back:hover {
+    background-color: #06b6d4;
+  }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i class="fas fa-qrcode"></i> QR Pro - Generador de Códigos QR</h1>
+        <p>Completa tu información para generar un código QR personalizado</p>
+    </header>
+    
+    <div class="app-body">
+        <div class="input-section">
+            <div class="tabs"><button class="btn-back" onclick="window.location.href='index.html'">
+  Volver atrás
+</button>
+                <div class="tab active" data-tab="basic">Información Básica</div>
+                <div class="tab" data-tab="social">Redes Sociales</div>
+                <div class="tab" data-tab="contact">Contacto</div>
+                <div class="tab" data-tab="customize">Personalizar QR</div>
+            </div>
+            
+            <div class="tab-content active" id="basic-tab">
+                <div class="section-title">
+                    <i class="fas fa-edit"></i> Información Principal
+                </div>
+                
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Título</label>
+                    <input type="text" id="title" placeholder="Ej: Mi Empresa" value="Mi Empresa">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-align-left"></i> Descripción</label>
+                    <textarea id="description" placeholder="Ej: Conecta con nosotros a través de nuestros enlaces">Conecta con nosotros a través de nuestros enlaces y información de contacto</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="website"><i class="fas fa-globe"></i> Sitio Web</label>
+                    <input type="url" id="website" placeholder="https://www.ejemplo.com" value="https://www.ejemplo.com">
+                </div>
+            </div>
+            
+            <div class="tab-content" id="social-tab">
+                <div class="section-title">
+                    <i class="fas fa-share-alt"></i> Redes Sociales
+                </div>
+                
+                <div class="form-group">
+                    <label for="facebook"><i class="fab fa-facebook"></i> Facebook</label>
+                    <input type="url" id="facebook" placeholder="https://www.facebook.com/tu-pagina" value="https://www.facebook.com/ejemplo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="instagram"><i class="fab fa-instagram"></i> Instagram</label>
+                    <input type="url" id="instagram" placeholder="https://www.instagram.com/tu-usuario" value="https://www.instagram.com/ejemplo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="twitter"><i class="fab fa-twitter"></i> Twitter</label>
+                    <input type="url" id="twitter" placeholder="https://www.twitter.com/tu-usuario" value="https://www.twitter.com/ejemplo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</label>
+                    <input type="url" id="linkedin" placeholder="https://www.linkedin.com/in/tu-perfil" value="https://www.linkedin.com/in/ejemplo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="youtube"><i class="fab fa-youtube"></i> YouTube</label>
+                    <input type="url" id="youtube" placeholder="https://www.youtube.com/c/tu-canal" value="https://www.youtube.com/c/ejemplo">
+                </div>
+            </div>
+            
+            <div class="tab-content" id="contact-tab">
+                <div class="section-title">
+                    <i class="fas fa-address-book"></i> Información de Contacto
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Teléfono / WhatsApp</label>
+                    <input type="tel" id="phone" placeholder="+1 234 567 8900" value="+1 234 567 8900">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" placeholder="tu@email.com" value="contacto@ejemplo.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="address"><i class="fas fa-map-marker-alt"></i> Dirección</label>
+                    <textarea id="address" placeholder="Tu dirección completa">123 Calle Principal, Ciudad, País</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="company"><i class="fas fa-building"></i> Empresa</label>
+                    <input type="text" id="company" placeholder="Nombre de tu empresa" value="Mi Empresa S.A.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="position"><i class="fas fa-user-tie"></i> Cargo / Posición</label>
+                    <input type="text" id="position" placeholder="Tu cargo en la empresa" value="Director General">
+                </div>
+            </div>
+            
+            <div class="tab-content" id="customize-tab">
+                <div class="section-title">
+                    <i class="fas fa-palette"></i> Personalización del QR
+                </div>
+                
+                <div class="form-group">
+                    <div class="color-size-group">
+                        <div>
+                            <label for="color">Color del QR</label>
+                            <input type="color" id="color" value="#000000" class="color-input">
+                        </div>
+                        <div>
+                            <label for="size">Tamaño (px)</label>
+                            <input type="number" id="size" value="300" min="150" max="800">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bgColor">Color de fondo</label>
+                    <input type="color" id="bgColor" value="#ffffff" class="color-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="qrStyle">Estilo del QR</label>
+                    <select id="qrStyle">
+                        <option value="squares">Cuadrados</option>
+                        <option value="dots">Puntos</option>
+                        <option value="rounded">Redondeado</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="generate" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i> Generar QR
+                </button>
+                <button id="reset" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Reiniciar
+                </button>
+            </div>
+            
+            <div class="data-preview">
+                <h3><i class="fas fa-eye"></i> Vista Previa de Datos</h3>
+                <p id="preview-title"><strong>Título:</strong> <span class="preview-text">Mi Empresa</span></p>
+                <p id="preview-description"><strong>Descripción:</strong> <span class="preview-text">Conecta con nosotros a través de nuestros enlaces y información de contacto</span></p>
+                <p id="preview-phone"><strong>Teléfono:</strong> <span class="preview-text">+1 234 567 8900</span></p>
+                <p id="preview-email"><strong>Email:</strong> <span class="preview-text">contacto@ejemplo.com</span></p>
+            </div>
+        </div>
+        
+        <div class="preview-section">
+            <div class="preview-card">
+                <div class="preview-title" id="card-title">Mi Empresa</div>
+                <div class="preview-description" id="card-description">Conecta con nosotros a través de nuestros enlaces y información de contacto</div>
+                
+                <div id="qrcode">
+                    <div style="padding: 20px; color: var(--gray); text-align: center;">
+                        <i class="fas fa-qrcode" style="font-size: 80px; margin-bottom: 10px; opacity: 0.3;"></i>
+                        <p>El código QR aparecerá aquí</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="preview-contact-phone">+1 234 567 8900</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="preview-contact-email">contacto@ejemplo.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="preview-contact-address">123 Calle Principal, Ciudad, País</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://www.ejemplo.com" id="website-link" class="social-icon website" target="_blank">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                    <a href="https://www.facebook.com/ejemplo" id="facebook-link" class="social-icon facebook" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/ejemplo" id="instagram-link" class="social-icon instagram" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.twitter.com/ejemplo" id="twitter-link" class="social-icon twitter" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ejemplo" id="linkedin-link" class="social-icon linkedin" target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://wa.me/12345678900" id="whatsapp-link" class="social-icon whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:contacto@ejemplo.com" id="email-link" class="social-icon email" target="_blank">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="download" class="btn btn-success">
+                        <i class="fas fa-download"></i> Descargar QR
+                    </button>
+                    <button id="preview-page" class="btn btn-accent">
+                        <i class="fas fa-external-link-alt"></i> Ver Página
+                    </button>
+                </div>
+
+                <div class="qr-info" id="qr-info" style="display: none;">
+                    <h4><i class="fas fa-info-circle"></i> Información del QR</h4>
+                    <p><strong>ID del QR:</strong> <span id="qr-id-display"></span></p>
+                    <p><strong>Datos guardados:</strong> <span id="data-saved-status">✓ Correctamente</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notification-text">QR generado exitosamente</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+// Elementos DOM
+const titleInput = document.getElementById('title');
+const descInput = document.getElementById('description');
+const websiteInput = document.getElementById('website');
+const fbInput = document.getElementById('facebook');
+const instaInput = document.getElementById('instagram');
+const twitterInput = document.getElementById('twitter');
+const linkedinInput = document.getElementById('linkedin');
+const youtubeInput = document.getElementById('youtube');
+const phoneInput = document.getElementById('phone');
+const emailInput = document.getElementById('email');
+const addressInput = document.getElementById('address');
+const companyInput = document.getElementById('company');
+const positionInput = document.getElementById('position');
+const colorInput = document.getElementById('color');
+const bgColorInput = document.getElementById('bgColor');
+const sizeInput = document.getElementById('size');
+const qrStyleInput = document.getElementById('qrStyle');
+const generateBtn = document.getElementById('generate');
+const resetBtn = document.getElementById('reset');
+const downloadBtn = document.getElementById('download');
+const previewPageBtn = document.getElementById('preview-page');
+const qrDiv = document.getElementById('qrcode');
+const notification = document.getElementById('notification');
+const notificationText = document.getElementById('notification-text');
+const tabs = document.querySelectorAll('.tab');
+const tabContents = document.querySelectorAll('.tab-content');
+const qrInfo = document.getElementById('qr-info');
+const qrIdDisplay = document.getElementById('qr-id-display');
+
+// Elementos de vista previa
+const cardTitle = document.getElementById('card-title');
+const cardDescription = document.getElementById('card-description');
+const previewTitle = document.getElementById('preview-title').querySelector('.preview-text');
+const previewDescription = document.getElementById('preview-description').querySelector('.preview-text');
+const previewPhone = document.getElementById('preview-phone').querySelector('.preview-text');
+const previewEmail = document.getElementById('preview-email').querySelector('.preview-text');
+const previewContactPhone = document.getElementById('preview-contact-phone');
+const previewContactEmail = document.getElementById('preview-contact-email');
+const previewContactAddress = document.getElementById('preview-contact-address');
+
+// Enlaces sociales
+const websiteLink = document.getElementById('website-link');
+const facebookLink = document.getElementById('facebook-link');
+const instagramLink = document.getElementById('instagram-link');
+const twitterLink = document.getElementById('twitter-link');
+const linkedinLink = document.getElementById('linkedin-link');
+const whatsappLink = document.getElementById('whatsapp-link');
+const emailLink = document.getElementById('email-link');
+
+// Variables globales
+let currentQRId = null;
+
+// Sistema de pestañas
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('data-tab');
+        
+        // Remover clase active de todas las pestañas y contenidos
+        tabs.forEach(t => t.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        
+        // Agregar clase active a la pestaña y contenido seleccionados
+        tab.classList.add('active');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+    });
+});
+
+// Función para mostrar notificación
+function showNotification(message) {
+    notificationText.textContent = message;
+    notification.classList.add('show');
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+// Función para actualizar vista previa
+function updatePreview() {
+    // Actualizar tarjeta de vista previa
+    cardTitle.textContent = titleInput.value || 'Título del QR';
+    cardDescription.textContent = descInput.value || 'Descripción del código QR generado';
+    
+    // Actualizar vista previa de datos
+    previewTitle.textContent = titleInput.value || '-';
+    previewDescription.textContent = descInput.value || '-';
+    previewPhone.textContent = phoneInput.value || '-';
+    previewEmail.textContent = emailInput.value || '-';
+    
+    // Actualizar información de contacto
+    previewContactPhone.textContent = phoneInput.value || 'No proporcionado';
+    previewContactEmail.textContent = emailInput.value || 'No proporcionado';
+    previewContactAddress.textContent = addressInput.value || 'No proporcionado';
+    
+    // Actualizar enlaces sociales
+    websiteLink.style.display = websiteInput.value ? 'flex' : 'none';
+    facebookLink.style.display = fbInput.value ? 'flex' : 'none';
+    instagramLink.style.display = instaInput.value ? 'flex' : 'none';
+    twitterLink.style.display = twitterInput.value ? 'flex' : 'none';
+    linkedinLink.style.display = linkedinInput.value ? 'flex' : 'none';
+    
+    if (websiteInput.value) websiteLink.href = websiteInput.value;
+    if (fbInput.value) facebookLink.href = fbInput.value;
+    if (instaInput.value) instagramLink.href = instaInput.value;
+    if (twitterInput.value) twitterLink.href = twitterInput.value;
+    if (linkedinInput.value) linkedinLink.href = linkedinInput.value;
+    
+    // Actualizar enlaces de contacto
+    if (phoneInput.value) {
+        const cleanPhone = phoneInput.value.replace(/\s+/g, '');
+        whatsappLink.href = `https://wa.me/${cleanPhone}`;
+        whatsappLink.style.display = 'flex';
+    } else {
+        whatsappLink.style.display = 'none';
+    }
+    
+    if (emailInput.value) {
+        emailLink.href = `mailto:${emailInput.value}`;
+        emailLink.style.display = 'flex';
+    } else {
+        emailLink.style.display = 'none';
+    }
+}
+
+// Función para generar un ID único para el QR
+function generateQRId() {
+    return 'qr_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+// Función para guardar datos en localStorage con ID único
+function saveDataToLocalStorage(qrId) {
+    const data = {
+        title: titleInput.value || '',
+        description: descInput.value || '',
+        website: websiteInput.value || '',
+        facebook: fbInput.value || '',
+        instagram: instaInput.value || '',
+        twitter: twitterInput.value || '',
+        linkedin: linkedinInput.value || '',
+        youtube: youtubeInput.value || '',
+        phone: phoneInput.value || '',
+        email: emailInput.value || '',
+        address: addressInput.value || '',
+        company: companyInput.value || '',
+        position: positionInput.value || '',
+        timestamp: new Date().toISOString()
+    };
+    
+    // Guardar datos con el ID del QR como clave
+    localStorage.setItem(qrId, JSON.stringify(data));
+    return data;
+}
+
+// Función para generar la URL del QR
+function generateDataURL(qrId) {
+    // Crear URL para recibiqrdatos.html con el ID del QR
+    const baseUrl = window.location.href.replace('indexdatos.html', 'recibiqrdatos.html');
+    return `${baseUrl}?qrid=${qrId}`;
+}
+
+// Función para generar QR
+function generateQR() {
+    // Generar ID único para este QR
+    currentQRId = generateQRId();
+    
+    // Guardar datos con el ID único
+    saveDataToLocalStorage(currentQRId);
+    
+    // Generar la URL con el ID del QR
+    const dataUrl = generateDataURL(currentQRId);
+    
+    qrDiv.innerHTML = '';
+
+    // Generar el código QR con la URL de datos
+    QRCode.toCanvas(dataUrl, {
+        width: parseInt(sizeInput.value),
+        color: { 
+            dark: colorInput.value, 
+            light: bgColorInput.value
+        },
+        margin: 2
+    }, (error, canvas) => {
+        if (error) {
+            console.error(error);
+            showNotification('Error al generar el código QR');
+            return;
+        }
+        
+        // Agregar estilos al canvas
+        canvas.style.borderRadius = '8px';
+        canvas.style.boxShadow = '0 4px 10px rgba(0,0,0,0.1)';
+        qrDiv.appendChild(canvas);
+        
+        // Mostrar información del QR
+        qrInfo.style.display = 'block';
+        qrIdDisplay.textContent = currentQRId;
+        
+        // Habilitar botón de descarga
+        downloadBtn.disabled = false;
+        
+        showNotification('QR generado exitosamente - Datos guardados con ID: ' + currentQRId);
+    });
+}
+
+// Función para descargar QR
+function downloadQR() {
+    const canvas = qrDiv.querySelector('canvas');
+    if (!canvas) {
+        showNotification('Primero genera un código QR');
+        return;
+    }
+    
+    const link = document.createElement('a');
+    link.download = `qr-${titleInput.value || 'profesional'}-${currentQRId}.png`;
+    link.href = canvas.toDataURL();
+    link.click();
+    
+    showNotification('QR descargado exitosamente - ID: ' + currentQRId);
+}
+
+// Función para previsualizar la página
+function previewPage() {
+    if (!currentQRId) {
+        showNotification('Primero genera un código QR');
+        return;
+    }
+    
+    const dataUrl = generateDataURL(currentQRId);
+    window.open(dataUrl, '_blank');
+}
+
+// Función para reiniciar formulario
+function resetForm() {
+    titleInput.value = '';
+    descInput.value = '';
+    websiteInput.value = '';
+    fbInput.value = '';
+    instaInput.value = '';
+    twitterInput.value = '';
+    linkedinInput.value = '';
+    youtubeInput.value = '';
+    phoneInput.value = '';
+    emailInput.value = '';
+    addressInput.value = '';
+    companyInput.value = '';
+    positionInput.value = '';
+    colorInput.value = '#000000';
+    bgColorInput.value = '#ffffff';
+    sizeInput.value = '300';
+    qrStyleInput.value = 'squares';
+    
+    // Resetear variables
+    currentQRId = null;
+    qrInfo.style.display = 'none';
+    
+    updatePreview();
+    qrDiv.innerHTML = `
+        <div style="padding: 20px; color: var(--gray); text-align: center;">
+            <i class="fas fa-qrcode" style="font-size: 80px; margin-bottom: 10px; opacity: 0.3;"></i>
+            <p>El código QR aparecerá aquí</p>
+        </div>
+    `;
+    
+    downloadBtn.disabled = true;
+    showNotification('Formulario reiniciado');
+}
+
+// Event Listeners
+generateBtn.addEventListener('click', generateQR);
+resetBtn.addEventListener('click', resetForm);
+downloadBtn.addEventListener('click', downloadQR);
+previewPageBtn.addEventListener('click', previewPage);
+
+// Actualizar vista previa en tiempo real
+[
+    titleInput, descInput, websiteInput, 
+    fbInput, instaInput, twitterInput, linkedinInput, youtubeInput,
+    phoneInput, emailInput, addressInput, companyInput, positionInput
+].forEach(input => {
+    input.addEventListener('input', updatePreview);
+});
+
+// Inicializar
+updatePreview();
+downloadBtn.disabled = true;
+
+// Generar QR automáticamente al cargar la página
+setTimeout(generateQR, 500);
+</script>
+
+</body>
+</html>
